@@ -8,7 +8,7 @@ export const About = () => {
       <div className={styles.container}>
         <div className={styles.imageWrapper}>
           <Image 
-            src="/images/daly.png" 
+            src="/images/dalyH.png" 
             alt="DB Hair Salon Styling" 
             width={500} 
             height={600} 
