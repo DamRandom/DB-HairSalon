@@ -3,18 +3,18 @@
    ============================================ */
 
 :root {
-  /* Core Palette */
-  --white:              hsl(30, 30%, 98%);       /* warm white */
-  --blush-light:        hsl(350, 40%, 96%);      /* very faint blush */
-  --blush:              hsl(350, 35%, 90%);       /* dusty blush pink */
-  --blush-mid:          hsl(348, 30%, 83%);      /* medium blush for accents */
-  --beige:              hsl(35, 25%, 93%);        /* warm beige */
-  --beige-dark:         hsl(33, 18%, 86%);       /* deeper beige for borders */
+  /* Core Palette (preserved) */
+  --white:              hsl(30, 30%, 98%);       /* #FBFAF8 warm white */
+  --blush-light:        hsl(350, 40%, 96%);      /* #F9F1F2 very faint blush */
+  --blush:              hsl(350, 35%, 90%);      /* #EEDDE0 dusty blush pink */
+  --blush-mid:          hsl(348, 30%, 83%);      /* #E1C7CC medium blush for accents */
+  --beige:              hsl(35, 25%, 93%);       /* #F2EEE9 warm beige */
+  --beige-dark:         hsl(33, 18%, 86%);       /* #E2DCD5 deeper beige for borders */
 
-  --charcoal:           hsl(210, 8%, 22%);       /* main charcoal / graphite */
-  --charcoal-mid:       hsl(210, 6%, 40%);       /* secondary text */
-  --charcoal-light:     hsl(210, 5%, 60%);       /* muted text */
-  --charcoal-xlight:    hsl(210, 4%, 78%);       /* borders, dividers */
+  --charcoal:           hsl(210, 8%, 22%);       /* #34383D main charcoal / graphite */
+  --charcoal-mid:       hsl(210, 6%, 36%);       /* #565C61 secondary text (WCAG AA) */
+  --charcoal-light:     hsl(210, 6%, 43%);       /* #676D73 muted text (WCAG AA >=4.5:1) */
+  --charcoal-xlight:    hsl(210, 4%, 74%);       /* #B9BCBF borders, dividers */
 
   /* Semantic tokens */
   --bg-primary:         var(--white);
@@ -27,16 +27,15 @@
   --text-muted:         var(--charcoal-light);
 
   --accent:             var(--blush-mid);
-  --accent-dark:        hsl(348, 28%, 68%);      /* hover state for accent */
+  --accent-dark:        hsl(348, 28%, 58%);      /* deeper blush accent */
 
   --border:             var(--charcoal-xlight);
   --border-light:       var(--beige-dark);
 
-  /* Typography */
-  --font-display:       'Cormorant Garamond', Georgia, serif;
-  --font-body:          'Jost', system-ui, sans-serif;
+  --error:              #b91c1c;
 
-  /* Spacing */
+  /* Spacing & Layout */
+  --header-height:      80px;
   --section-padding:    110px;
   --container-max:      1200px;
   --container-pad:      clamp(20px, 5vw, 60px);
@@ -61,7 +60,7 @@ html, body {
   overflow-x: hidden;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-body);
+  font-family: var(--font-body, 'Jost', system-ui, sans-serif);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -84,39 +83,33 @@ img {
   max-width: 100%;
 }
 
-/* ---- Shared Utilities ---- */
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 3px;
+}
 
-/* Section wrapper */
-.section-container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 var(--container-pad);
+/* Anchor scroll offset below fixed header */
+section[id] {
+  scroll-margin-top: var(--header-height);
 }
 
 /* Serif display headings */
 h1, h2, h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
   font-weight: 600;
   line-height: 1.1;
   color: var(--text-primary);
-}
-
-/* Thin rule divider (the "accentLine" pattern) */
-.divider-line {
-  width: 48px;
-  height: 1px;
-  background: var(--accent-dark);
 }
 
 /* ---- Animations ---- */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
 }
 
 .animate-fade-in {
@@ -129,4 +122,25 @@ h1, h2, h3 {
 
 .animate-fade-in:nth-child(3) {
   animation-delay: 0.3s;
+}
+
+/* Responsive vertical spacing */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 76px;
+    --section-padding: 64px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

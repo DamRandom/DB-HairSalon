@@ -1,40 +1,34 @@
-import React from 'react';
-import styles from './Services.module.css';
+'use client';
 
-const services = [
-  {
-    title: 'Cortes de Cabello',
-    price: 'Consulta',
-    desc: 'Cortes personalizados que se adaptan a tu estilo, tipo de cabello y preferencias.'
-  },
-  {
-    title: 'Balayage',
-    price: 'Consulta',
-    desc: 'Técnica de iluminación personalizada para lograr un resultado natural, luminoso y sofisticado.'
-  },
-  {
-    title: 'Highlights',
-    price: 'Consulta',
-    desc: 'Mechas cuidadosamente diseñadas para aportar dimensión, luminosidad y profundidad al cabello.'
-  },
-  {
-    title: 'Coloración',
-    price: 'Consulta',
-    desc: 'Color personalizado con técnicas profesionales para realzar tu estilo y mantener un acabado uniforme.'
-  },
-  {
-    title: 'Alisado Capilar',
-    price: 'Consulta',
-    desc: 'Tratamientos profesionales para lograr un cabello más suave, manejable y con un acabado liso.'
-  },
-  {
-    title: 'Tratamientos Capilares',
-    price: 'Consulta',
-    desc: 'Tratamientos de hidratación, botox y reparación para mejorar la apariencia, suavidad y vitalidad del cabello.'
-  },
-];
+import React, { useRef, useState } from 'react';
+import styles from './Services.module.css';
+import { buildWhatsAppUrl, SERVICES } from '@/data/salon';
 
 export const Services = () => {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = () => {
+    const el = gridRef.current;
+    if (!el || el.children.length === 0) return;
+    const firstCard = el.children[0] as HTMLElement;
+    const cardStep = firstCard.offsetWidth + 16;
+    if (cardStep <= 0) return;
+    const idx = Math.round(el.scrollLeft / cardStep);
+    setActiveIndex(Math.max(0, Math.min(SERVICES.length - 1, idx)));
+  };
+
+  const scrollToCard = (index: number) => {
+    const el = gridRef.current;
+    if (!el || !el.children[index]) return;
+    (el.children[index] as HTMLElement).scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+    setActiveIndex(index);
+  };
+
   return (
     <section className={styles.services} id="services">
       <div className={styles.container}>
@@ -47,21 +41,61 @@ export const Services = () => {
           </div>
 
           <p className={styles.subtitle}>
-            Cada servicio está diseñado pensando en ti: tu cabello, tu estilo de vida, 
+            Cada servicio está diseñado pensando en ti: tu cabello, tu estilo de vida,
             tu visión.
           </p>
         </div>
 
-        <div className={styles.grid}>
-          {services.map((service, index) => (
-            <div key={index} className={styles.card}>
-              <div className={styles.cardHeader}>
-                <h3 className={styles.cardTitle}>{service.title}</h3>
-                <span className={styles.price}>{service.price}</span>
-              </div>
+        <div
+          ref={gridRef}
+          className={styles.grid}
+          onScroll={handleScroll}
+        >
+          {SERVICES.map((service) => {
+            const inquiryUrl = buildWhatsAppUrl(
+              `Hola, me gustaría consultar sobre el servicio de ${service.title} en DB Hair Salon.`
+            );
 
-              <p className={styles.cardDesc}>{service.desc}</p>
-            </div>
+            return (
+              <a
+                key={service.id}
+                href={inquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.card}
+                aria-label={`Consultar sobre ${service.title} por WhatsApp`}
+              >
+                <div className={styles.cardHeader}>
+                  <h3 className={styles.cardTitle}>{service.title}</h3>
+                  <span className={styles.price}>{service.price}</span>
+                </div>
+
+                <p className={styles.cardDesc}>{service.desc}</p>
+                <span className={styles.cardAction} aria-hidden="true">
+                  Consultar por WhatsApp &rarr;
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
+        <div
+          className={styles.carouselDots}
+          role="tablist"
+          aria-label="Indicadores de servicios"
+        >
+          {SERVICES.map((service, index) => (
+            <button
+              key={service.id}
+              type="button"
+              role="tab"
+              aria-selected={activeIndex === index}
+              aria-label={`Ver servicio ${index + 1}: ${service.title}`}
+              className={`${styles.dot} ${
+                activeIndex === index ? styles.dotActive : ''
+              }`}
+              onClick={() => scrollToCard(index)}
+            />
           ))}
         </div>
       </div>

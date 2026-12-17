@@ -9,15 +9,17 @@ import { Footer } from '@/components/Footer/Footer';
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Header />
-      <Hero />
-      <About />
-      <Services />
-      <Gallery />
-      <Testimonials />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Gallery />
+        <Testimonials />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

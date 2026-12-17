@@ -7,29 +7,32 @@ export const About = () => {
     <section className={styles.about} id="about">
       <div className={styles.container}>
         <div className={styles.imageWrapper}>
-          <Image 
-            src="/images/dalyH.png" 
-            alt="DB Hair Salon Styling" 
-            width={500} 
-            height={600} 
-            className={styles.image}
-          />
+          <div className={styles.imageClip}>
+            <Image
+              src="/images/dalyH.webp"
+              alt="Estilista profesional de DB Hair Salon en Tampa, FL"
+              width={600}
+              height={900}
+              sizes="(max-width: 900px) 100vw, 50vw"
+              className={styles.image}
+            />
+          </div>
         </div>
         <div className={styles.content}>
           <span className={styles.eyebrow}>Nuestra historia</span>
           <h2 className={styles.title}>
             Un Santuario de<br /><em>Estilo y Lujo</em>
           </h2>
-          <div className={styles.accentLine}></div>
+          <div className={styles.accentLine} aria-hidden="true" />
           <p className={styles.text}>
-            Ubicado en el corazón de Tampa, FL, DB Hair Salon es un destino para 
-            quienes aprecian el arte de la belleza. Nuestros estilistas expertos 
-            están dedicados a brindar una experiencia personalizada que resalte 
+            Ubicado en el corazón de Tampa, FL, DB Hair Salon es un destino para
+            quienes aprecian el arte de la belleza. Nuestros estilistas expertos
+            están dedicados a brindar una experiencia personalizada que resalte
             tu resplandor natural.
           </p>
           <p className={styles.text}>
-            Utilizando solo productos premium y las últimas técnicas, nos aseguramos 
-            de que cada cliente se vaya sintiéndose seguro, elegante y completamente 
+            Utilizando solo productos premium y las últimas técnicas, nos aseguramos
+            de que cada cliente se vaya sintiéndose seguro, elegante y completamente
             él mismo.
           </p>
           <div className={styles.stats}>
