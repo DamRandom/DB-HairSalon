@@ -27,25 +27,30 @@ export const Footer = () => {
 
           <nav className={styles.links} aria-label="Navegación del pie de página">
             <span className={styles.columnTitle}>Navegar</span>
-            {FOOTER_NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            <ul className={styles.navList}>
+              {FOOTER_NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
           <div className={styles.social}>
             <span className={styles.columnTitle}>Síguenos</span>
-            {SALON_INFO.social.map((item) => (
-              <a
-                key={item.name}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.name}
-              </a>
-            ))}
+            <ul className={styles.socialList}>
+              {SALON_INFO.social.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
