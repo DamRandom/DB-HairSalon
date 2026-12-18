@@ -5,17 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './Header.module.css';
 import { Button } from '../Button/Button';
-import { buildWhatsAppUrl, NAV_LINKS, SALON_INFO } from '@/data/salon';
+import { NAV_LINKS, SALON_INFO } from '@/data/salon';
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-
-  const bookingUrl = buildWhatsAppUrl(
-    'Hola, me gustaría reservar una cita en DB Hair Salon.'
-  );
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -92,12 +88,7 @@ export const Header = () => {
           </nav>
 
           <div className={styles.actions}>
-            <Button
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.ctaButton}
-            >
+            <Button href="#booking" className={styles.ctaButton}>
               Reservar Ahora
             </Button>
 
@@ -171,9 +162,7 @@ export const Header = () => {
 
         <div className={styles.drawerFooter}>
           <Button
-            href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#booking"
             className={styles.drawerCta}
             tabIndex={menuOpen ? 0 : -1}
             onClick={closeMenu}

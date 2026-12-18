@@ -2,13 +2,9 @@ import React from 'react';
 import Image from 'next/image';
 import styles from './Hero.module.css';
 import { Button } from '../Button/Button';
-import { buildWhatsAppUrl, SALON_INFO } from '@/data/salon';
+import { SALON_INFO } from '@/data/salon';
 
 export const Hero = () => {
-  const bookingUrl = buildWhatsAppUrl(
-    'Hola, me gustaría reservar una cita en DB Hair Salon.'
-  );
-
   return (
     <section className={styles.hero} id="home">
       <div className={styles.bgWrapper} aria-hidden="true">
@@ -33,13 +29,7 @@ export const Hero = () => {
           productos premium y una experiencia creada exclusivamente para ti.
         </p>
         <div className={styles.actions}>
-          <Button
-            href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Reservar Cita
-          </Button>
+          <Button href="#booking">Reservar Cita</Button>
           <Button href="#services" variant="ghost">
             Nuestros Servicios
           </Button>
